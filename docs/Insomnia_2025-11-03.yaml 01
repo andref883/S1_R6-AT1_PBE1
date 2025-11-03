@@ -1,0 +1,88 @@
+type: collection.insomnia.rest/5.0
+name: aula Percistencia
+meta:
+  id: wrk_e07fa0fd039b4d95a8dfee18758c0712
+  created: 1755520003468
+  modified: 1760983835906
+  description: ""
+collection:
+  - name: Produtos
+    meta:
+      id: fld_abb7d23c1f354871a3d3d7c47b037890
+      created: 1761564850599
+      modified: 1761564850599
+      sortKey: -1761564850599
+      description: ""
+  - name: Clientes
+    meta:
+      id: fld_c1f8ae73980342f0b589af9cc2789940
+      created: 1761583751346
+      modified: 1761583751346
+      sortKey: -1761583751346
+      description: ""
+    children:
+      - url: localhost:8081/clientes
+        name: novo registro
+        meta:
+          id: req_c27c022adc7041238ea19510225a7276
+          created: 1761583900650
+          modified: 1762174108840
+          isPrivate: false
+          description: ""
+          sortKey: -1761583900650
+        method: POST
+        body:
+          mimeType: application/json
+          text: |+
+            {
+            	"nome_cliente": "andre" ,
+            	"cpf_cliente": 373664639
+            }
+
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.6.2
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/cpfCliente
+        name: select todos
+        meta:
+          id: req_1269fc7714514bc5b35cd2f4aa0bd0f7
+          created: 1761583901868
+          modified: 1762169057033
+          isPrivate: false
+          description: ""
+          sortKey: -1761583901868
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.2
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_a4f2c9af70dac3d8ea8469fd1b4d4c9ddb766328
+    created: 1755520003491
+    modified: 1755520003491
+environments:
+  name: Base Environment
+  meta:
+    id: env_a4f2c9af70dac3d8ea8469fd1b4d4c9ddb766328
+    created: 1755520003485
+    modified: 1755520003485
+    isPrivate: false
